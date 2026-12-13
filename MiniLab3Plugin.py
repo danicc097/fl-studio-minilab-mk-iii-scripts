@@ -68,18 +68,18 @@ def Plugin(event, clef) :
         ## FLEX ##
     
         PARAM_MAP = {
-                '14':10,
-                '15':11,
-                '30':12,
-                '31':13,
-                '86':21,
-                '87':22,
-                '89':25,
-                '90':30,
-                '110':0,
-                '111':2,
-                '116':3,
-                '117':4,
+                '14':21,
+                '15':22,
+                '30':25,
+                '31':30,
+                '86':10,
+                '87':11,
+                '89':12,
+                '90':13,
+                '110':14,
+                '111':15,
+                '116':16,
+                '117':17,
                 '1':-1
                 }
                 
@@ -728,7 +728,6 @@ def Plugin(event, clef) :
                 }
               
     if clef != 0 : 
-        #print("clef = ",clef)    
         if recognized_plugin :
             cle = str(clef)
             PLUGIN_PARAM = PARAM_MAP.get(cle)
@@ -762,20 +761,23 @@ def Plugin(event, clef) :
         return parameter, value, mapped
             
     else :
-        #print("clef = 0")
-        if recognized_plugin :
+        if recognized_plugin and plugin_name == 'FLEX' :
+            mapped = 1
+            for j, knob_id in enumerate(KNOB_ID) :
+                PLUGIN_PARAM = PARAM_MAP[str(knob_id)]
+                KNOB_HW_VALUE[j] = plugins.getParamValue(PLUGIN_PARAM, channels.selectedChannel())
+
+        elif recognized_plugin :
 
             mapped = 1
             hw_temp = []
             for i in PARAM_MAP.keys() :
                 PLUGIN_PARAM = PARAM_MAP[i]
-                #print(PLUGIN_PARAM)
                 HW_VALUE = plugins.getParamValue(PLUGIN_PARAM, channels.selectedChannel())
                 hw_temp.append(HW_VALUE)
                 
             for j in range (8) : 
                 KNOB_HW_VALUE[j] = hw_temp[j]
-                #print(KNOB_HW_VALUE)
             
             hw_temp = []
             

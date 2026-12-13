@@ -230,7 +230,6 @@ class MiniLabMidiProcessor:
         if event.status in [153,137] :
             return self.OnDrumEvent(event)
         else :
-            #print(event.status,"\t",event.data1,"\t",event.controlNum,"\t",event.data2,"\t",event.midiId)
             return self._midi_id_dispatcher.Dispatch(event)
 
 
@@ -239,7 +238,6 @@ class MiniLabMidiProcessor:
 
     def OnWheelEvent(self, event):
 
-        print("OnWheelEvent here")
 
         self._wheel_dispatcher.Dispatch(event)
 
@@ -280,8 +278,6 @@ class MiniLabMidiProcessor:
         elif ui.getFocused(WidMixer) :
             mixer.armTrack(mixer.trackNumber())
             #plugin = channels.selectedChannel()
-            # for i in range(plugins.getParamCount(plugin)) :
-                # print(i, plugins.getPluginName(channels.selectedChannel()),plugins.getParamName(i,plugin), plugins.getParamValue(i,plugin))
             #self.GetConnexionMessage()
         elif ui.getFocused(WidBrowser) :
             nodeFileType = ui.getFocusedNodeFileType()
@@ -437,7 +433,6 @@ class MiniLabMidiProcessor:
             pass
         else:
             # on release
-            print("Undo up")
             general.undoUp()
             self._navigation.Undo()
         # if self._is_pressed(event) :
@@ -480,9 +475,6 @@ class MiniLabMidiProcessor:
         global UPDATE_KNOB
         global KNOB_HW_VALUE
 
-        print("status: "+ str(event.status))
-        print("data1: "+ str(event.data1))
-        print("data2: "+ str(event.data2))
 
         if event.data1 == 1: # modwheel
             ui.enter() # could have multiple keys based on data2 (up/center/down for example)
@@ -525,7 +517,6 @@ class MiniLabMidiProcessor:
 
 
     def ForwardAnalogLab(self, event) :
-        #print(plugins.getPluginName(channels.selectedChannel()))
         if channels.selectedChannel(1) != -1 :
             if plugins.isValid(channels.selectedChannel(1)) :
                 if plugins.getPluginName(channels.selectedChannel()) in ArturiaVCOL.V_COL :
@@ -558,14 +549,12 @@ class MiniLabMidiProcessor:
     def PadOn(self, index) :
         index= index-36
         PAD_MATRIX_STATE[index] = 1
-        #print(PAD_MATRIX_STATE)
         self.PadRefresh(PAD_MATRIX_STATE)
 
 
     def PadOff(self, index) :
         index = index-36
         PAD_MATRIX_STATE[index] = 0
-        #print(PAD_MATRIX_STATE)
         self.PadRefresh(PAD_MATRIX_STATE)
 
 
@@ -585,18 +574,15 @@ class MiniLabMidiProcessor:
         if UPDATE_KNOB :
             for i in range (8) :
                 value = round(KNOB_HW_VALUE[i]*127)
-                #print(value)
                 send_to_device(bytes([0x21, 0x10, 0x40, KNOB_HW_ID[i], 0x00, value]))
 
 
     def DAWMemory(self) :
         global MEMORY
-        #print("MEMORY = ",MEMORY)
         MEMORY = 2
 
     def ArturiaMemory(self) :
         global MEMORY
-        #print("MEMORY = ",MEMORY)
         MEMORY = 1
 
 

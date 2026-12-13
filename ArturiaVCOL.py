@@ -59,7 +59,6 @@ class ArturiaVCOLLECTION() :
         self._v_col = []
     
     def v_col_aff(self) :
-        print(self._v_col)
         return self._v_col
    
     def AddVST(self) :

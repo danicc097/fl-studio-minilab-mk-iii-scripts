@@ -104,7 +104,6 @@ class MidiControllerConfig :
 
 
 def OnMidiMsg(event) :
-    # print(event)
     if _processor.ProcessEvent(event):
         event.handled = False
 
@@ -112,14 +111,12 @@ def OnMidiMsg(event) :
 # Function called when FL Studio is starting
 
 def OnInit():
-    print('Loaded MIDI script for Arturia MiniLab 3')
     init()
     _mk3.LightReturn().init()
     _mk3.Sync()
     _mk3.paged_display().SetPageLines('welcome', 10, line1=ui.getProgTitle(), line2="Connected")
     _mk3.paged_display().SetActivePage('welcome', expires=1500)
     _mk3.paged_display().SetActivePage('main')
-    print("### Messages successfully sent to MINILAB3 ###")
 
 
 
@@ -131,7 +128,6 @@ def init() :
     global _processor
     _processor = MiniLabMidiProcessor(_mk3)
     _mk3.connexion().DAWConnexion()
-    print("### Successfully created class objects ###")
 
     global old_pitch
     old_pitch = 0
@@ -182,7 +178,6 @@ def OnRefresh(flags) :
         _mk3.connexion().ArturiaDisconnection()
 
 
-    #print("flags : ", flags)
     if flags not in [4,256,260,4608] :
         _mk3.Sync()
 

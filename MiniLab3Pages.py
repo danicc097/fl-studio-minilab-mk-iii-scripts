@@ -78,7 +78,6 @@ class MiniLabPagedDisplay:
                 line1 = self._line1[active_page]()
             if active_page in self._line2:
                 line2 = self._line2[active_page]()
-            #print(self._page_type)
             self._display.SetLines(self._page_type, self._value, line1=line1, line2=line2)
 
     def Refresh(self):

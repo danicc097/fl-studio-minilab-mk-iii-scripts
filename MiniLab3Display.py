@@ -104,34 +104,28 @@ class MiniLabDisplay:
         #data += bytes([0x7F])
         
         if page_type == 1 :
-            #print("Defaut")
             #Defaut Screen
             data_control = bytes([])
         
         elif page_type == 2 :
-            #print("Two Lines")
             #Two Lines Screen
             data_control += bytes([0x1F, 0x02, 0x01, 0x00])
             
         elif page_type == 3 :
-            #print("Encoder")
             #Encoder Screen
             scaled_value = int(int(value)*127/100)
             data_control += bytes([0x1F, 0x03, 0x01, scaled_value, 0x00, 0x00])
             
         elif page_type == 4 :
-            #print("Fader")
             #Fader Screen
             scaled_value = int(int(value)*127/100)
             data_control += bytes([0x1F, 0x04, 0x01, scaled_value, 0x00, 0x00])
             
         elif page_type == 5 :
-            #print("scroll")
             #Scroll Screen
             data_control += bytes([0x1F, 0x05, 0x01, 0x00, 0x00, 0x00])
             
         elif page_type == 10 :
-            #print("Picto")
             #Picto Screen
             data_control += bytes([0x1F, 0x07, 0x01, REC_STATUS[transport.isRecording()], PLAY_STATUS[transport.isPlaying() != 0], 0x01, 0x00])
             
@@ -141,7 +135,6 @@ class MiniLabDisplay:
         #self._update_scroll_pos()
         if self._last_payload != string:
             send_to_device(string)
-            #print(page_type)
             self._last_payload = string
 
     def ResetScroll(self):
